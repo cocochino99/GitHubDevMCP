@@ -1,0 +1,80 @@
+{
+  "note": "Pinned WebAssembly artifacts copied from npm packages at build time by scripts/vendor-wasm.mjs. Every entry is verified by SHA-256 before it reaches the Worker bundle; a mismatch aborts the build.",
+  "runtime": {
+    "package": "web-tree-sitter",
+    "version": "0.27.2",
+    "license": "MIT",
+    "file": "node_modules/web-tree-sitter/web-tree-sitter.wasm",
+    "target": "tree-sitter.wasm",
+    "bytes": 210688,
+    "sha256": "488beeff7adb7fd7e21e97cc29a43dc6d031977755eda892d6d96c7f456cfdec"
+  },
+  "grammars": [
+    {
+      "language": "python",
+      "package": "tree-sitter-python",
+      "version": "0.25.0",
+      "abi": 15,
+      "license": "MIT",
+      "file": "node_modules/tree-sitter-python/tree-sitter-python.wasm",
+      "target": "tree-sitter-python.wasm",
+      "bytes": 457883,
+      "sha256": "16108b50df4ee9a30168794252ab55e7c93bfc5765d7fa0aa3e335752c515f47"
+    },
+    {
+      "language": "javascript",
+      "package": "tree-sitter-javascript",
+      "version": "0.25.0",
+      "abi": 15,
+      "license": "MIT",
+      "file": "node_modules/tree-sitter-javascript/tree-sitter-javascript.wasm",
+      "target": "tree-sitter-javascript.wasm",
+      "bytes": 411770,
+      "sha256": "5fb488d0cabb4775a594bab85682de5ad6ce83c0d6ac997a9f82dd084d571240"
+    },
+    {
+      "language": "jsx",
+      "package": "tree-sitter-javascript",
+      "version": "0.25.0",
+      "abi": 15,
+      "license": "MIT",
+      "file": "node_modules/tree-sitter-javascript/tree-sitter-javascript.wasm",
+      "target": "tree-sitter-javascript.wasm",
+      "bytes": 411770,
+      "sha256": "5fb488d0cabb4775a594bab85682de5ad6ce83c0d6ac997a9f82dd084d571240"
+    },
+    {
+      "language": "typescript",
+      "package": "tree-sitter-typescript",
+      "version": "0.23.2",
+      "abi": 14,
+      "license": "MIT",
+      "file": "node_modules/tree-sitter-typescript/tree-sitter-typescript.wasm",
+      "target": "tree-sitter-typescript.wasm",
+      "bytes": 1413849,
+      "sha256": "778025db5a8be0e70f8ccc3671e486dfeddd048c25d9e8a70c26de2e1bf6f97d"
+    },
+    {
+      "language": "tsx",
+      "package": "tree-sitter-typescript",
+      "version": "0.23.2",
+      "abi": 14,
+      "license": "MIT",
+      "file": "node_modules/tree-sitter-typescript/tree-sitter-tsx.wasm",
+      "target": "tree-sitter-tsx.wasm",
+      "bytes": 1445638,
+      "sha256": "79e5da75ea62855a0cd67177685f0164eac87d5f630b3cbe1e0a099751ad30f8"
+    },
+    {
+      "language": "rust",
+      "package": "tree-sitter-rust",
+      "version": "0.24.0",
+      "abi": 14,
+      "license": "MIT",
+      "file": "node_modules/tree-sitter-rust/tree-sitter-rust.wasm",
+      "target": "tree-sitter-rust.wasm",
+      "bytes": 1102547,
+      "sha256": "f65f354215611fd94ad34134b3427eb3d58cbb745df7b6509ba722184db73d57"
+    }
+  ]
+}

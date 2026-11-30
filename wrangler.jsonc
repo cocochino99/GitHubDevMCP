@@ -1,0 +1,60 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "githubdevmcp-v2-staging",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-11-22",
+  "workers_dev": true,
+  "rules": [
+    { "type": "CompiledWasm", "globs": ["**/*.wasm"], "fallthrough": true }
+  ],
+  "observability": {
+    "enabled": false
+  },
+  "durable_objects": {
+    "bindings": [{ "name": "UPLOADS", "class_name": "UploadSession" }]
+  },
+  "migrations": [{ "tag": "v2-uploads", "new_sqlite_classes": ["UploadSession"] }],
+  "vars": {
+    "UPSTREAM_MCP_URL": "https://api.githubcopilot.com/mcp/",
+    "ALLOWED_REDIRECT_PREFIX": "https://oauth-redirect.googleusercontent.com/r/user_bound_custom-mcp-",
+    "GEMINI_DIAGNOSTICS": "1"
+  },
+  "ratelimits": [
+    {
+      "name": "AUTHORIZE_RATE_LIMITER",
+      "namespace_id": "1001",
+      "simple": {
+        "limit": 10,
+        "period": 60
+      }
+    }
+  ],
+  "env": {
+    "chatgpt": {
+      "name": "githubdevmcp-chatgpt",
+      "workers_dev": true,
+      "preview_urls": false,
+      "vars": {
+        "CHATGPT_ISSUER": "https://githubdevmcp-chatgpt.YOUR-SUBDOMAIN.workers.dev",
+        "UPSTREAM_MCP_URL": "https://api.githubcopilot.com/mcp/",
+        "UPSTREAM_TOOLSETS": "repos,issues,pull_requests,actions"
+      },
+      "durable_objects": {
+        "bindings": [
+          { "name": "UPLOADS", "class_name": "UploadSession" },
+          { "name": "CHATGPT_CODES", "class_name": "ChatGptAuthorizationCode" }
+        ]
+      },
+      "migrations": [
+        { "tag": "chatgpt-v1", "new_sqlite_classes": ["UploadSession", "ChatGptAuthorizationCode"] }
+      ],
+      "ratelimits": [
+        {
+          "name": "AUTHORIZE_RATE_LIMITER",
+          "namespace_id": "1002",
+          "simple": { "limit": 10, "period": 60 }
+        }
+      ]
+    }
+  }
+}

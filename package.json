@@ -1,0 +1,77 @@
+{
+  "name": "githubdevmcp-v2",
+  "version": "3.1.0",
+  "private": true,
+  "description": "GitHub MCP for ChatGPT and Gemini on Cloudflare Workers, with AST navigation, atomic edits and server-side source import.",
+  "type": "module",
+  "license": "MIT",
+  "author": "hrygo",
+  "homepage": "https://github.com/cocochino99/GitHubDevMCP#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/cocochino99/GitHubDevMCP.git"
+  },
+  "bugs": {
+    "url": "https://github.com/cocochino99/GitHubDevMCP/issues"
+  },
+  "keywords": [
+    "gemini",
+    "github",
+    "mcp",
+    "cloudflare-workers",
+    "oauth",
+    "connector"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "setup": "node scripts/setup.mjs",
+    "verify": "node scripts/verify.mjs",
+    "check": "npm run typecheck && npm run test:permissions && npm test && npm run test:workers",
+    "test:permissions": "node --experimental-transform-types --test test/permission-errors.test.mjs",
+    "build": "wrangler deploy --dry-run --outdir .wrangler/build",
+    "test:workers": "npm run build && node --test test/workers.test.mjs test/oauth-browser.test.mjs test/chatgpt-oauth.test.mjs test/chatgpt-x-mcp-header.test.mjs && npm run test:wasm",
+    "dev": "wrangler dev",
+    "deploy:staging": "node scripts/vendor-wasm.mjs && wrangler deploy --name githubdevmcp-v2-staging",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "wasm:vendor": "node scripts/vendor-wasm.mjs",
+    "predev": "node scripts/vendor-wasm.mjs",
+    "prebuild": "node scripts/vendor-wasm.mjs",
+    "test:wasm": "node --test test/wasm-workerd.test.mjs",
+    "deploy:production": "node scripts/vendor-wasm.mjs && wrangler deploy --name gemini-github-mcp-proxy",
+    "prepare": "node scripts/vendor-wasm.mjs",
+    "pretest": "node scripts/vendor-wasm.mjs",
+    "pretest:wasm": "node scripts/vendor-wasm.mjs"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/client": "2.4.0",
+    "@modelcontextprotocol/server": "2.4.0",
+    "@octokit/rest": "22.0.1",
+    "diff": "9.0.0",
+    "lru-cache": "11.5.4",
+    "p-limit": "7.3.3",
+    "picomatch": "4.0.7",
+    "web-tree-sitter": "0.27.2",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "5.20261121.1",
+    "@types/node": "22.19.4",
+    "miniflare": "5.20261119.0-beta",
+    "playwright-core": "1.65.1",
+    "tree-sitter-javascript": "0.25.0",
+    "tree-sitter-python": "0.25.0",
+    "tree-sitter-rust": "0.24.0",
+    "tree-sitter-typescript": "0.23.2",
+    "typescript": "7.0.2",
+    "vitest": "5.1.1",
+    "wrangler": "4.166.0"
+  },
+  "allowScripts": {
+    "esbuild@0.28.2": true,
+    "workerd@1.20261119.1": true,
+    "fsevents@2.3.3": true
+  }
+}
