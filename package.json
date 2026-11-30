@@ -58,7 +58,7 @@
   },
   "devDependencies": {
     "@cloudflare/workers-types": "5.20261121.1",
-    "@types/node": "22.19.4",
+    "@types/node": "26.6.11",
     "miniflare": "5.20261119.0-beta",
     "playwright-core": "1.65.1",
     "tree-sitter-javascript": "0.25.0",
